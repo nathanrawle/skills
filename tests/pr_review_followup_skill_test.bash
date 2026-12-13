@@ -3,7 +3,7 @@
 skill_fixture() {
   local skill_root="$TEST_TMPDIR/skill"
   mkdir -p "$skill_root/scripts" "$TEST_TMPDIR/bin"
-  cp "$REPO_ROOT/skills/pr-review-followup-loop/scripts/pr-review-state.sh" \
+  cp "$REPO_ROOT/skills/ccr-followup-session/scripts/pr-review-state.sh" \
     "$skill_root/scripts/"
   printf '%s\n' "$skill_root"
 }

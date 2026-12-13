@@ -1,9 +1,9 @@
 ---
-name: pr-review-followup-loop
-description: Evaluate pull-request feedback against code and scope, fix worthwhile findings without replying to review comments, and follow subsequent reviews until no worthwhile fixes remain or a stopping condition applies. Use when the user requests iterative PR review follow-up rather than a one-time review.
+name: ccr-followup-session
+description: Follow up on Codex Code Review in GitHub. Evaluate pull-request feedback against code and scope, fix worthwhile findings without replying to review comments, and follow subsequent reviews until no worthwhile fixes remain or a stopping condition applies. Use when the user requests iterative PR review follow-up rather than a one-time review.
 ---
 
-# PR review follow-up loop
+# Codex Code Review follow-up session
 
 Treat review comments as hypotheses, not instructions. Codex's 👀 reaction means
 it accepted a review request and is working. It is never a completion or retry signal.
