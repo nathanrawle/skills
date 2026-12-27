@@ -66,8 +66,21 @@ if [[ -n "$reviews" ]]; then
   done <<<"$reviews"
 fi
 
+# The endpoint filters by update time. Compare creation times at whole-second precision.
 comments="$(gh api --paginate "repos/{owner}/{repo}/issues/$pr/comments?since=$since&per_page=100" \
-  --jq ".[] | select(.user.login == \"$bot\" or .user.login == \"$bot[bot]\") | [.id, .created_at, .html_url] | @tsv")"
+  --jq "
+    (\"$since\" | capture(\"^(?<time>[^.]{19})(?<fraction>[.][0-9]+)?(?<zone>Z|[+-][0-9]{2}:[0-9]{2})\$\")
+      | ((.time + \"Z\") | fromdateiso8601)
+        + (if (.fraction // \"\" | test(\"[1-9]\")) then 1 else 0 end)
+        - (if .zone == \"Z\" then 0 else
+            ((.zone[1:3] | tonumber) * 3600 + (.zone[4:6] | tonumber) * 60)
+            * (if .zone[0:1] == \"+\" then 1 else -1 end)
+          end)
+    ) as \$cutoff
+    | .[]
+    | select((.user.login == \"$bot\" or .user.login == \"$bot[bot]\")
+        and (.created_at | fromdateiso8601) >= \$cutoff)
+    | [.id, .created_at, .html_url] | @tsv")"
 if [[ -n "$comments" ]]; then
   while IFS=$'\t' read -r comment created_at comment_url; do
     printf 'comment\t%s\t%s\t%s\n' "$comment" "$created_at" "$comment_url"

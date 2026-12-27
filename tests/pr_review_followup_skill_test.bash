@@ -9,7 +9,7 @@ skill_fixture() {
 }
 
 test_pr_review_state_reports_only_compact_current_head_state() {
-  local skill_root output bot_login
+  local skill_root output bot_login cutoff
   skill_root="$(skill_fixture)"
   cat >"$TEST_TMPDIR/bin/gh" <<'EOF'
 #!/usr/bin/env bash
@@ -26,17 +26,31 @@ case "$*" in
   'pr view 17 '*) printf 'abc123\tfalse\tOPEN\thttps://example.test/pull/17\n' ;;
   *'issues/comments/99/reactions'*) printf 'EYES\n' ;;
   *'pulls/17/reviews'*) printf 'COMMENTED\tabc123\t2026-09-27T10:01:00Z\thttps://example.test/review/1\n' ;;
-  *'issues/17/comments?since='*) printf '72\t2026-09-27T10:02:00Z\thttps://example.test/comment/72\n' ;;
+  *'issues/17/comments?since='*)
+    jq -r "$query" <<JSON
+[
+  {"id": 70, "user": {"login": "$EXPECTED_BOT"}, "created_at": "2026-09-27T09:59:59Z", "updated_at": "2026-09-27T10:01:00Z", "html_url": "https://example.test/comment/70"},
+  {"id": 71, "user": {"login": "$EXPECTED_BOT"}, "created_at": "2026-09-27T10:00:00Z", "html_url": "https://example.test/comment/71"},
+  {"id": 72, "user": {"login": "$EXPECTED_BOT[bot]"}, "created_at": "2026-09-27T10:02:00Z", "html_url": "https://example.test/comment/72"},
+  {"id": 73, "user": {"login": "other-reviewer"}, "created_at": "2026-09-27T10:02:00Z", "html_url": "https://example.test/comment/73"}
+]
+JSON
+    ;;
   *) printf 'unexpected gh invocation: %s\n' "$*" >&2; exit 1 ;;
 esac
 EOF
   chmod +x "$TEST_TMPDIR/bin/gh"
   for bot_login in chatgpt-codex-connector 'chatgpt-codex-connector[bot]' custom-reviewer; do
+    case "$bot_login" in
+      chatgpt-codex-connector) cutoff=2026-09-27T10:00:00Z ;;
+      'chatgpt-codex-connector[bot]') cutoff=2026-09-27T09:59:59.5Z ;;
+      custom-reviewer) cutoff=2026-09-27T04:30:00-05:30 ;;
+    esac
     output="$(TRACE="$TEST_TMPDIR/trace" EXPECTED_BOT="${bot_login%\[bot\]}" \
       PATH="$TEST_TMPDIR/bin:$PATH" \
       "$skill_root/scripts/pr-review-state.sh" --pr 17 --bot "$bot_login" \
-      --since 2026-09-27T10:00:00Z --reaction-target comment --comment-id 99)"
-    assert_eq $'pr\t17\nhead\tabc123\ndraft\tfalse\nstate\tOPEN\nurl\thttps://example.test/pull/17\ntarget\tcomment\ncomment-id\t99\nreaction\tEYES\nreview\tCOMMENTED\tabc123\t2026-09-27T10:01:00Z\thttps://example.test/review/1\ncomment\t72\t2026-09-27T10:02:00Z\thttps://example.test/comment/72' \
+      --since "$cutoff" --reaction-target comment --comment-id 99)"
+    assert_eq $'pr\t17\nhead\tabc123\ndraft\tfalse\nstate\tOPEN\nurl\thttps://example.test/pull/17\ntarget\tcomment\ncomment-id\t99\nreaction\tEYES\nreview\tCOMMENTED\tabc123\t2026-09-27T10:01:00Z\thttps://example.test/review/1\ncomment\t71\t2026-09-27T10:00:00Z\thttps://example.test/comment/71\ncomment\t72\t2026-09-27T10:02:00Z\thttps://example.test/comment/72' \
       "$output"
   done
   grep -q 'issues/comments/99/reactions' "$TEST_TMPDIR/trace" || fail 'comment reaction target not queried'
