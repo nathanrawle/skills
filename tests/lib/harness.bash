@@ -29,26 +29,12 @@ assert_eq() {
   fi
 }
 
-test_name_matches_filters() {
-  local name="$1"
-  local filter
-
-  [[ ${#TEST_FILTERS[@]} -gt 0 ]] || return 0
-  for filter in "${TEST_FILTERS[@]}"; do
-    case "$name" in
-      *"$filter"*) return 0 ;;
-    esac
-  done
-  return 1
-}
-
 test_case() {
   local name="$1"
   local fn="$2"
   local test_tmp output rc
 
   TESTS_DISCOVERED=$((TESTS_DISCOVERED + 1))
-  test_name_matches_filters "$name" || return 0
   TESTS_MATCHED=$((TESTS_MATCHED + 1))
 
   if [[ "${TESTS_LIST_ONLY:-0}" -eq 1 ]]; then
