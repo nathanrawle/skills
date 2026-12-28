@@ -14,18 +14,20 @@ test_pr_review_state_reports_only_compact_current_head_state() {
   cat >"$TEST_TMPDIR/bin/gh" <<'EOF'
 #!/usr/bin/env bash
 printf '%s\n' "$*" >>"$TRACE"
-if [[ "$1" == api ]]; then
-  query="${!#}"
-  expected=".user.login == \"$EXPECTED_BOT\" or .user.login == \"$EXPECTED_BOT[bot]\""
-  [[ "$query" == *"$expected"* ]] || {
-    printf 'query does not match both exact bot logins: %s\n' "$query" >&2
-    exit 1
-  }
-fi
 case "$*" in
   'pr view 17 '*) printf 'abc123\tfalse\tOPEN\thttps://example.test/pull/17\n' ;;
   *'issues/comments/99/reactions'*) printf 'EYES\n' ;;
-  *'pulls/17/reviews'*) printf 'COMMENTED\tabc123\t2026-09-27T10:01:00Z\thttps://example.test/review/1\n' ;;
+  *'pulls/17/reviews'*)
+    jq -r "${!#}" <<JSON
+[
+  {"user":{"login":"$EXPECTED_BOT"},"commit_id":"abc123","submitted_at":"2026-09-27T10:01:00Z","state":"COMMENTED","html_url":"https://example.test/review/1"},
+  {"user":{"login":"${EXPECTED_BOT}[bot]"},"commit_id":"abc123","submitted_at":"2026-09-27T10:02:00Z","state":"APPROVED","html_url":"https://example.test/review/2"},
+  {"user":{"login":"${EXPECTED_BOT}-other"},"commit_id":"abc123","submitted_at":"2026-09-27T10:03:00Z","state":"COMMENTED","html_url":"https://example.test/review/wrong-author"},
+  {"user":{"login":"$EXPECTED_BOT"},"commit_id":"abc123","submitted_at":"2026-09-27T09:59:00Z","state":"COMMENTED","html_url":"https://example.test/review/stale"},
+  {"user":{"login":"${EXPECTED_BOT}[bot]"},"commit_id":"old456","submitted_at":"2026-09-27T10:04:00Z","state":"COMMENTED","html_url":"https://example.test/review/wrong-head"}
+]
+JSON
+    ;;
   *'issues/17/comments?since='*) printf '72\t2026-09-27T10:02:00Z\thttps://example.test/comment/72\n' ;;
   *) printf 'unexpected gh invocation: %s\n' "$*" >&2; exit 1 ;;
 esac
@@ -36,7 +38,17 @@ EOF
       PATH="$TEST_TMPDIR/bin:$PATH" \
       "$skill_root/scripts/pr-review-state.sh" --pr 17 --bot "$bot_login" \
       --since 2026-09-27T10:00:00Z --reaction-target comment --comment-id 99)"
-    assert_eq $'pr\t17\nhead\tabc123\ndraft\tfalse\nstate\tOPEN\nurl\thttps://example.test/pull/17\ntarget\tcomment\ncomment-id\t99\nreaction\tEYES\nreview\tCOMMENTED\tabc123\t2026-09-27T10:01:00Z\thttps://example.test/review/1\ncomment\t72\t2026-09-27T10:02:00Z\thttps://example.test/comment/72' \
+    assert_eq $'pr\t17
+head\tabc123
+draft\tfalse
+state\tOPEN
+url\thttps://example.test/pull/17
+target\tcomment
+comment-id\t99
+reaction\tEYES
+review\tCOMMENTED\tabc123\t2026-09-27T10:01:00Z\thttps://example.test/review/1
+review\tAPPROVED\tabc123\t2026-09-27T10:02:00Z\thttps://example.test/review/2
+comment\t72\t2026-09-27T10:02:00Z\thttps://example.test/comment/72' \
       "$output"
   done
   grep -q 'issues/comments/99/reactions' "$TEST_TMPDIR/trace" || fail 'comment reaction target not queried'
@@ -44,10 +56,6 @@ EOF
     fail 'comments were not bounded by request time'
   grep -q 'created_at >= "2026-09-27T10:00:00Z"' "$TEST_TMPDIR/trace" ||
     fail 'reactions were not bounded by request time'
-  grep -q 'submitted_at >= "2026-09-27T10:00:00Z"' "$TEST_TMPDIR/trace" ||
-    fail 'reviews were not bounded by request time'
-  grep -q 'commit_id == "abc123"' "$TEST_TMPDIR/trace" ||
-    fail 'reviews were not bounded by current head'
 }
 
 test_pr_review_state_rejects_malformed_bot_logins() {
