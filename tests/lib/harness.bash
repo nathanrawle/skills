@@ -42,42 +42,17 @@ test_name_matches_filters() {
   return 1
 }
 
-write_test_result() {
-  local ordinal="$1"
-  local status="$2"
-  local name="$3"
-  local output="$4"
-  local result_path
-
-  printf -v result_path '%s/result-%06d' "$TESTS_RESULTS_DIR" "$ordinal"
-  {
-    printf '%s\t%s\n' "$status" "$name"
-    [[ -z "$output" ]] || printf '%s\n' "$output"
-  } >"$result_path.tmp"
-  # Readers must not mistake a partially written result for a completed case.
-  mv "$result_path.tmp" "$result_path"
-}
-
 test_case() {
   local name="$1"
   local fn="$2"
-  local test_tmp output rc status started_path
+  local test_tmp output rc
 
   TESTS_DISCOVERED=$((TESTS_DISCOVERED + 1))
   test_name_matches_filters "$name" || return 0
   TESTS_MATCHED=$((TESTS_MATCHED + 1))
 
   if [[ "${TESTS_LIST_ONLY:-0}" -eq 1 ]]; then
-    if [[ -n "${TESTS_PROGRESS_MANIFEST:-}" ]]; then
-      printf '%d\t%d\n' "$TESTS_MATCHED" "$TESTS_FILE_INDEX" >>"$TESTS_PROGRESS_MANIFEST"
-    else
-      printf '%s\n' "$name"
-    fi
-    return 0
-  fi
-
-  if [[ -n "${TESTS_SHARD_COUNT:-}" ]] \
-    && (( (TESTS_MATCHED - 1) % TESTS_SHARD_COUNT != TESTS_SHARD_INDEX )); then
+    printf '%s\n' "$name"
     return 0
   fi
 
@@ -85,18 +60,11 @@ test_case() {
   test_tmp="$TESTS_TMP_ROOT/test-$TESTS_DISCOVERED"
   mkdir -p "$test_tmp"
 
-  if [[ -n "${TESTS_PROGRESS_DIR:-}" ]]; then
-    printf -v started_path '%s/started-%06d' "$TESTS_PROGRESS_DIR" "$TESTS_MATCHED"
-    : >"$started_path"
-  fi
-
   set +e
   output="$(
     {
       set -euo pipefail
       export TEST_TMPDIR="$test_tmp"
-      unset TEST_JOBS TESTS_WORKER TESTS_SHARD_COUNT TESTS_SHARD_INDEX TESTS_RESULTS_DIR
-      unset TESTS_PROGRESS_MANIFEST TESTS_PROGRESS_DIR TESTS_FILE_INDEX
       "$fn"
     } 2>&1
   )"
@@ -104,17 +72,9 @@ test_case() {
   set -e
 
   if [[ $rc -eq 0 ]]; then
-    status=ok
-  else
-    status=failed
-    TESTS_FAILED=$((TESTS_FAILED + 1))
-  fi
-
-  if [[ -n "${TESTS_RESULTS_DIR:-}" ]]; then
-    write_test_result "$TESTS_MATCHED" "$status" "$name" "$output"
-  elif [[ "$status" = ok ]]; then
     printf 'ok %d - %s\n' "$TESTS_RUN" "$name"
   else
+    TESTS_FAILED=$((TESTS_FAILED + 1))
     printf 'not ok %d - %s\n' "$TESTS_RUN" "$name"
     [[ -z "$output" ]] || printf '%s\n' "$output" | sed 's/^/    /'
   fi
@@ -127,14 +87,6 @@ finish_tests() {
       return 1
     fi
     return 0
-  fi
-
-  if [[ -n "${TESTS_RESULTS_DIR:-}" ]]; then
-    printf '%d %d %d %d\n' \
-      "$TESTS_DISCOVERED" "$TESTS_MATCHED" "$TESTS_RUN" "$TESTS_FAILED" \
-      >"$TESTS_RESULTS_DIR/stats-$TESTS_SHARD_INDEX"
-    [[ $TESTS_FAILED -eq 0 ]]
-    return
   fi
 
   if [[ $TESTS_MATCHED -eq 0 ]]; then
