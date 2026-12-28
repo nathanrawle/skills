@@ -1,87 +1,83 @@
 ---
 name: project-goals
-description: Define or audit how to tell whether a project and its subsystems are succeeding. Use to set outcomes and acceptance criteria, review progress, or decide whether the evidence supports a claim of readiness.
+description: Define or audit how to tell whether a project and its subsystems are succeeding. Use when setting outcomes, targets or acceptance criteria, reviewing progress, or judging a claim that something is ready.
 ---
 
 # Project goals
 
-With just a repository, draft a short account of success for the current
-release and the parts it depends on. For a narrower request, follow that
-part back to the project outcome it serves.
-
-Start with the person using the system. What should they be able to do,
-under what conditions, and what should they no longer have to worry about?
-Try to finish the sentence “This was worth building if someone can now …”
-Then name the behaviour they already rely on that must survive the change.
+With just a repository, draft a short account of success for the current release
+and the parts it depends on. For a narrower request, trace that part back to the
+project outcome it serves.
 
 ## Recover the intent
 
-Read the brief, current project guidance, relevant decisions and evidence
-from actual use. Look for corrections, especially cases where the software
-passed its tests and the user still had to intervene. Check which release,
-environment and audience the promise covers. Keep explicit exclusions visible.
+Start with the person using the system. Finish the sentence "This was worth
+building if someone can now …", then name the behaviour they already rely on
+that has to survive.
 
-Distinguish agreed goals from your proposals. An existing threshold may
-describe a tuning choice, a benchmark result or a release requirement. Trace
-it to its source before using it to accept or reject work. When the project
-is young, propose the smallest observable success for the current question.
+Read the brief, the current guidance and the user's corrections. The most useful
+corrections are the ones where the tests passed and the user still had to step
+in. Note which release and audience each promise covers, and what is out of
+scope.
 
-## Connect the parts to the outcome
+Give every goal and target a status:
 
-Write a short statement of success and the end-to-end check that would
-convince a sceptical user. Follow the path through the system. Give a
-subsystem its own measure where it can independently spoil the outcome or
-where a poor result would change what we do next.
+- **Agreed.** The user or the project brief set it. Name the source.
+- **Proposed.** You are suggesting it. Say why.
+- **Observed.** It is a measurement or a tuning value. It becomes a target only
+  when someone agrees to it.
 
-For each important claim, make clear how to check it again, what we know
-today and what result would change the decision. Link to the source, test
-or measurement. An observed task with a clear pass condition can be enough.
-For rates, define the population and denominator, including skipped cases.
-For timings, say where the clock starts and stops.
+## Choose measures
 
-Ask how the number could improve while the experience gets worse. Pair the
-gain with a check for that loss. Pick the distinction that matters here.
+Write the outcome and one end-to-end check that would convince a sceptical user.
+Then follow the path through the system. Give a subsystem its own measure if it
+can spoil the outcome alone, or if a poor result would change what happens next.
 
-- For a frequently used tool, measure time to the first useful action and
-  check where the user lands. Opening a picker quickly is little help if
-  accepting an item leaves you in the wrong window.
-- For a maintenance command, check fresh setup, a repeat run and recovery
-  after partial failure. Verify what changed and what stayed untouched.
-- For a long-running job, distinguish queueing, setup and productive work.
-  Time a complete representative job, check output quality and try a
-  cancellation followed by retry. Keep cold and warm results separate.
+Use both kinds of evidence where they apply:
 
-## Worked example — a local gig guide
+- **A scenario** shows that a behaviour works. Choose awkward cases and give a
+  clear pass condition.
+- **A measure over real use** shows how often it works. Define the population
+  and include whatever was skipped.
 
-Someone planning tonight can find a show, tell when and where it is and
-verify it at the source. An editor can resolve conflicting listings at a
-glance. Comprehensive coverage is outside this release.
+Set a number when the user would notice the difference or act on it. Take it
+from their expectation, the best existing alternative or a measured baseline,
+and record the conditions with it. For a timing, say where the clock starts and
+stops. "A full relink takes under two seconds on this laptop" is a target for
+one script. The next script needs its own.
 
-Take two listings that disagree about the same show and one listing for
-a second performance by the same artist. Follow all three through import,
-review, publication and re-import.
+Then ask how the number could improve while the experience gets worse, and pair
+it with a check for that. A faster picker that lands in the wrong window has
+regressed. So has a quicker test suite that misses critical failures.
 
-| Part | Proposed check | Failure the check catches |
+## Worked example: a local gig guide
+
+Someone planning tonight can find a show, see when and where it is, and check it
+at the source. Complete coverage of the city is out of scope. Every target below
+would start as proposed.
+
+| Part | Check | What it catches |
 | --- | --- | --- |
-| Import | Trace each time and venue back to the supplied listing. | A guessed value looks authoritative. |
-| Matching | Expect two performances from the three listings. Check which records were grouped. | Deduplication hides a genuine second show. |
-| Review | Resolve conflicting fields in one view and repeat the import unchanged. | The editor has to reconstruct or repeat a decision. |
-| Browsing | Find both shows on a phone and follow each official link. | Correct database rows lead to misleading cards or dead ends. |
+| Whole guide | Fetch this week's events from each configured source. Match them to the published listings and explain every gap or difference. | Tests pass while real shows go missing or appear wrong. |
+| Import | Trace each published time and venue to its source. | A guess that looks authoritative. |
+| Matching | Import two conflicting listings for one show and one listing for a second performance. Expect two shows. | Duplicates, or a real second show hidden by merging. |
+| Review | Count the decisions that reach a person, as a share of all events. Repeat the import and expect no repeated questions. | Manual work that automation should have handled. |
+| Browsing | Find a show on a phone and follow its official link. | Correct data behind a misleading card or dead link. |
 
-Track manual decisions saved alongside wrong merges and duplicate public
-listings. An empty review queue by itself would reward publishing everything.
+The first row gives the headline measure: the share of source events published
+with the correct time and venue. Read the review count beside wrong merges,
+because publishing everything would also empty the queue.
 
-## Set the goal or assess it
+## Report
 
-When defining goals, give the outcome, scope and checks in priority order.
-Separate requirements from aspirations. Where a target is missing, offer a
-justified candidate or a baseline check. Never turn the latest result into
-a passing threshold by default.
+**Defining goals:** give the outcome, scope and checks in priority order, with
+requirements separate from aspirations. Where a target is missing, propose one
+or name the baseline to measure first.
 
-When assessing progress, lead with what the evidence supports for the project
-as a whole. Show which subsystem limits it and which requirement, if any,
-failed. Keep unmeasured outcomes distinct from failures.
+**Assessing progress:** lead with a verdict on the whole project. Name the part
+that limits it, any requirement that failed and anything still unmeasured. Judge
+against the agreed goal, and put any suggested change to that goal separately.
 
-If asked to maintain goals, put the agreed criteria near the existing project
-brief. Link to changing measurements where they live. Keep a proposed change
-to the goal separate from the assessment against the original one.
+**Maintaining goals:** keep the agreed criteria beside the project brief and
+link to measurements where they live. When evidence shows that a goal rewards
+the wrong thing, propose the amendment with that evidence.
