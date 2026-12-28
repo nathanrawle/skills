@@ -15,12 +15,12 @@ Find the project goal and design principle the idea affects. Use `project-goals`
 or `design-principles` if they need working out. Reuse any existing benchmark,
 fixture or procedure that covers this path, so the results compare.
 
-Read enough to know what remains uncertain: the real entry point, version,
-configuration and data, and why any odd-looking behaviour is there. Check
+Check the real entry point, version, configuration and data. Find out why
+any odd-looking behaviour is there. Check
 upstream claims against the matching version. Move to testing once a test would
 settle more than further reading.
 
-Before running anything, write down:
+Set out the comparison before the trial.
 
 - the current behaviour, as a baseline
 - the strongest alternative, including doing nothing
@@ -45,9 +45,9 @@ report.
 - **Does it work?** Repeat the user's own sequence through the same interface and
   check the resulting window, file or page. A successful exit can hide a no-op.
 - **Is it faster?** Time the wait the person notices, then split it into stages.
-  Hold the machine, input and build constant, and separate first use from warm
-  runs. Repeat until the difference is clear of the noise. Finish with a full,
-  realistic job and check that the output is still good.
+  Hold unrelated conditions constant and separate first use from warm runs.
+  Set a run count or stopping rule in advance. Report an inconclusive result
+  if noise obscures the difference. Check the output on a full, realistic job.
 - **Is the rule better?** Keep per-case results. Change one parameter at a time
   over a useful range, then test the likely interactions. Include cases where the
   rule should do nothing, and hold back fresh cases before claiming it

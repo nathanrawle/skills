@@ -20,7 +20,7 @@ corrections are the ones where the tests passed and the user still had to step
 in. Note which release and audience each promise covers, and what is out of
 scope.
 
-Give every goal and target a status:
+Label the source of each goal or number.
 
 - **Agreed.** The user or the project brief set it. Name the source.
 - **Proposed.** You are suggesting it. Say why.
@@ -33,7 +33,7 @@ Write the outcome and one end-to-end check that would convince a sceptical user.
 Then follow the path through the system. Give a subsystem its own measure if it
 can spoil the outcome alone, or if a poor result would change what happens next.
 
-Use both kinds of evidence where they apply:
+Combine scenarios and measurements where useful.
 
 - **A scenario** shows that a behaviour works. Choose awkward cases and give a
   clear pass condition.
@@ -50,7 +50,7 @@ Then ask how the number could improve while the experience gets worse, and pair
 it with a check for that. A faster picker that lands in the wrong window has
 regressed. So has a quicker test suite that misses critical failures.
 
-## Worked example: a local gig guide
+## Worked example — a local gig guide
 
 Someone planning tonight can find a show, see when and where it is, and check it
 at the source. Complete coverage of the city is out of scope. Every target below
@@ -61,23 +61,23 @@ would start as proposed.
 | Whole guide | Fetch this week's events from each configured source. Match them to the published listings and explain every gap or difference. | Tests pass while real shows go missing or appear wrong. |
 | Import | Trace each published time and venue to its source. | A guess that looks authoritative. |
 | Matching | Import two conflicting listings for one show and one listing for a second performance. Expect two shows. | Duplicates, or a real second show hidden by merging. |
-| Review | Count the decisions that reach a person, as a share of all events. Repeat the import and expect no repeated questions. | Manual work that automation should have handled. |
+| Review | Measure the share of distinct events requiring manual review. Repeat the import unchanged and expect no repeated questions. | Manual work that automation should have handled. |
 | Browsing | Find a show on a phone and follow its official link. | Correct data behind a misleading card or dead link. |
 
-The first row gives the headline measure: the share of source events published
-with the correct time and venue. Read the review count beside wrong merges,
+The headline measure is the share of distinct, in-scope source events published
+with the correct time and venue. Read the review rate beside wrong merges,
 because publishing everything would also empty the queue.
 
 ## Report
 
-**Defining goals:** give the outcome, scope and checks in priority order, with
+**When defining goals**, give the outcome, scope and checks in priority order, with
 requirements separate from aspirations. Where a target is missing, propose one
 or name the baseline to measure first.
 
-**Assessing progress:** lead with a verdict on the whole project. Name the part
+**When assessing progress**, lead with a verdict on the whole project. Name the part
 that limits it, any requirement that failed and anything still unmeasured. Judge
 against the agreed goal, and put any suggested change to that goal separately.
 
-**Maintaining goals:** keep the agreed criteria beside the project brief and
+**When maintaining goals**, keep the agreed criteria beside the project brief and
 link to measurements where they live. When evidence shows that a goal rewards
 the wrong thing, propose the amendment with that evidence.

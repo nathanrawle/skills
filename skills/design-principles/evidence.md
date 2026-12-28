@@ -1,8 +1,8 @@
 # Evidence for the principles
 
 This summarises the user's engineering requests and corrections from April to
-November 2026. Most come from three projects: a local gig guide, personal shell
-and terminal tooling, and a voice-cloning app. Everything here is paraphrased.
+November 2026. Most concern a local gig guide, personal shell and terminal
+tooling, and a voice-cloning app. Everything here is paraphrased.
 
 | Principle | Status | Basis | Counterexample or gap |
 | --- | --- | --- | --- |

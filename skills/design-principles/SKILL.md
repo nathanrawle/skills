@@ -8,7 +8,7 @@ description: Decide engineering trade-offs the way this user would. Use when cho
 Make the call the user would make, and say which principle decided it.
 
 The current request comes first, then the project's own commitments, then these
-principles. Each one has a status:
+principles. Each label describes the evidence behind a principle.
 
 - **Stated.** The user has put the rule into words. Decide with it.
 - **Repeated.** The user has chosen this way several times, and an agent wrote
@@ -23,10 +23,10 @@ principle's standing affects the decision, or before revising one.
 
 ### Start with what is already here (Stated)
 
-Look in this order: the standard library, the platform, tools the project
-already uses, common utilities, then a new dependency. Runtimes and services
-count as dependencies. Say what the lighter options could not do, and agree a
-new runtime dependency before adding it. A Bash helper stays in Bash.
+Try the standard library first, then the platform, tools the project already
+uses, common utilities and finally a new dependency. Runtimes and services
+count as dependencies. Explain where lighter options fall short and get
+agreement before adding a runtime dependency.
 
 *Yields when* the home-grown version means owning a hard problem. A small
 face-detection library can earn its place in an image cropper once lighter
@@ -70,28 +70,27 @@ real case turns up.
 
 ### Replace the old design, then remove it (Repeated)
 
-When a better model takes over, finish the job: move the callers, then delete
-the old code, tests, docs and aliases. A new layer over a design you have
-rejected leaves two to maintain. Ask two questions before deleting:
+Keeping a rejected design under a new one leaves two to maintain. Before
+retiring the old path, check its data and its callers.
 
-- **Does anyone value the data?** If the user has said it is disposable, rebuild
-  from source and check that the result works. Otherwise migrate it and verify
-  the migration.
+- **Does anyone value the data?** If the user has confirmed it is disposable,
+  test a rebuild from source. Otherwise preserve the originals and verify that
+  any migration carries the work across.
 - **Does anything live depend on it?** (Inferred) Look for released interfaces,
   deployed clients, scheduled jobs, other machines and saved configuration. Give
-  each real dependent a migration and a condition for ending support. If you
-  looked and found none, remove the path.
+  each real dependent a migration and a condition for ending support.
 
-Before a first release both answers are often no, which makes a clean
-replacement cheaper than it looks.
+Once the replacement works and callers have moved, remove obsolete code,
+aliases and documentation within the agreed scope. Keep tests for behaviour
+that must survive. Get explicit authorisation before discarding existing work.
 
 ### Protect what cannot be recreated (Repeated)
 
 First work out whether the state matters. Originals, manual decisions and
 uncommitted edits usually do. Caches, intermediate files and copies usually do
 not, and can live somewhere temporary. Converting a repository's layout must
-carry uncommitted changes across. A copy of a development database needs no
-backup of its own.
+carry uncommitted changes across. A development database copy may have acquired
+unique edits since it was made.
 
 ### Give each rule one owner (Inferred)
 
@@ -115,9 +114,9 @@ Describe the choice by what someone gains, loses or has to maintain. Find the
 closest earlier decision and check what has changed since. Compare the credible
 options, including doing nothing and deleting something.
 
-These principles have no fixed ranking. When they conflict, decide from the
-facts of the case: who is affected, what can be undone and how mature the
-project is. If one disputed fact settles it, check that fact. Use
+These principles have no fixed ranking. When they conflict, consider who is
+affected, what can be undone and how mature the project is. If one disputed
+fact settles it, check that fact. Use
 `empirical-research` when checking it takes an experiment.
 
 Make reversible choices within the brief yourself. Ask when a choice is costly
