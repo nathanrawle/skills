@@ -16,7 +16,7 @@ test_pr_review_state_reports_only_compact_current_head_state() {
 printf '%s\n' "$*" >>"$TRACE"
 case "$*" in
   'pr view 17 '*) printf 'abc123\tfalse\tOPEN\thttps://example.test/pull/17\n' ;;
-  *'issues/comments/99/reactions'*) printf 'EYES\n' ;;
+  *'issues/comments/99/reactions'*) printf 'eyes\n' ;;
   *'pulls/17/reviews'*)
     jq -r "${!#}" <<JSON
 [
@@ -45,7 +45,7 @@ state\tOPEN
 url\thttps://example.test/pull/17
 target\tcomment
 comment-id\t99
-reaction\tEYES
+reaction\teyes
 review\tCOMMENTED\tabc123\t2026-09-27T10:01:00Z\thttps://example.test/review/1
 review\tAPPROVED\tabc123\t2026-09-27T10:02:00Z\thttps://example.test/review/2
 comment\t72\t2026-09-27T10:02:00Z\thttps://example.test/comment/72' \
@@ -144,8 +144,39 @@ EOF
   assert_eq "$expected" "$output" 'inclusive whole-second UTC cutoff'
 }
 
+test_pr_review_state_reports_rest_reaction_values() {
+  local skill_root output reaction
+  skill_root="$(skill_fixture)"
+  cat >"$TEST_TMPDIR/bin/gh" <<'EOF'
+#!/usr/bin/env bash
+case "$*" in
+  'pr view 17 '*) printf 'abc123\tfalse\tOPEN\thttps://example.test/pull/17\n' ;;
+  *'issues/17/reactions'*) jq -r "${!#}" "$REACTIONS" ;;
+  *'pulls/17/reviews'*|*'issues/17/comments?since='*) ;;
+  *) printf 'unexpected gh invocation: %s\n' "$*" >&2; exit 1 ;;
+esac
+EOF
+  chmod +x "$TEST_TMPDIR/bin/gh"
+  for reaction in eyes +1; do
+    cat >"$TEST_TMPDIR/reactions.json" <<EOF
+[
+  {"id": 1, "user": {"login": "chatgpt-codex-connector[bot]", "type": "Bot"},
+   "content": "$reaction", "created_at": "2026-09-27T10:01:00Z"},
+  {"id": 2, "user": {"login": "someone-else", "type": "User"},
+   "content": "heart", "created_at": "2026-09-27T10:01:00Z"}
+]
+EOF
+    output="$(REACTIONS="$TEST_TMPDIR/reactions.json" PATH="$TEST_TMPDIR/bin:$PATH" \
+      "$skill_root/scripts/pr-review-state.sh" --pr 17 --bot chatgpt-codex-connector \
+      --since 2026-09-27T10:00:00Z --reaction-target pr)"
+    assert_eq $'pr\t17\nhead\tabc123\ndraft\tfalse\nstate\tOPEN\nurl\thttps://example.test/pull/17\ntarget\tpr\nreaction\t'"$reaction" \
+      "$output"
+  done
+}
+
 test_case 'pr review skill: compact state follows the tracked request' test_pr_review_state_reports_only_compact_current_head_state
 test_case 'pr review skill: malformed bot logins are rejected' test_pr_review_state_rejects_malformed_bot_logins
 test_case 'pr review skill: tracked comments require an ID' test_pr_review_state_rejects_invalid_reaction_target
 test_case 'pr review skill: automatic reviews track the PR body' test_pr_review_state_queries_pr_body_for_automatic_reviews
+test_case 'pr review skill: REST reaction values pass through' test_pr_review_state_reports_rest_reaction_values
 test_case 'pr review skill: equivalent RFC3339 cutoffs return the same events' test_pr_review_state_compares_rfc3339_instants
