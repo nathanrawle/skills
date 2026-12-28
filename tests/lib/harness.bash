@@ -29,36 +29,6 @@ assert_eq() {
   fi
 }
 
-assert_exists() {
-  local path="$1"
-  [[ -e "$path" || -L "$path" ]] || fail "expected path to exist: $path"
-}
-
-assert_not_exists() {
-  local path="$1"
-  [[ ! -e "$path" && ! -L "$path" ]] || fail "expected path not to exist: $path"
-}
-
-assert_symlink_to() {
-  local path="$1"
-  local expected_target="$2"
-  local actual_target
-
-  [[ -L "$path" ]] || fail "expected symlink: $path"
-  actual_target="$(readlink "$path")"
-  assert_eq "$expected_target" "$actual_target" "unexpected symlink target for $path"
-}
-
-assert_file_contents() {
-  local path="$1"
-  local expected="$2"
-  local actual
-
-  [[ -f "$path" ]] || fail "expected file: $path"
-  actual="$(cat "$path")"
-  assert_eq "$expected" "$actual" "unexpected contents for $path"
-}
-
 test_name_matches_filters() {
   local name="$1"
   local filter
