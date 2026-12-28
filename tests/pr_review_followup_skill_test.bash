@@ -9,7 +9,7 @@ skill_fixture() {
 }
 
 test_pr_review_state_reports_only_compact_current_head_state() {
-  local skill_root output bot_login
+  local skill_root output bot_login cutoff
   skill_root="$(skill_fixture)"
   cat >"$TEST_TMPDIR/bin/gh" <<'EOF'
 #!/usr/bin/env bash
@@ -28,16 +28,30 @@ case "$*" in
 ]
 JSON
     ;;
-  *'issues/17/comments?since='*) printf '72\t2026-09-27T10:02:00Z\thttps://example.test/comment/72\n' ;;
+  *'issues/17/comments?since='*)
+    jq -r "${!#}" <<JSON
+[
+  {"id": 70, "user": {"login": "$EXPECTED_BOT"}, "created_at": "2026-09-27T09:59:59Z", "updated_at": "2026-09-27T10:01:00Z", "html_url": "https://example.test/comment/70"},
+  {"id": 71, "user": {"login": "$EXPECTED_BOT"}, "created_at": "2026-09-27T10:00:00Z", "html_url": "https://example.test/comment/71"},
+  {"id": 72, "user": {"login": "$EXPECTED_BOT[bot]"}, "created_at": "2026-09-27T10:02:00Z", "html_url": "https://example.test/comment/72"},
+  {"id": 73, "user": {"login": "other-reviewer"}, "created_at": "2026-09-27T10:02:00Z", "html_url": "https://example.test/comment/73"}
+]
+JSON
+    ;;
   *) printf 'unexpected gh invocation: %s\n' "$*" >&2; exit 1 ;;
 esac
 EOF
   chmod +x "$TEST_TMPDIR/bin/gh"
   for bot_login in chatgpt-codex-connector 'chatgpt-codex-connector[bot]' custom-reviewer; do
+    case "$bot_login" in
+      chatgpt-codex-connector) cutoff=2026-09-27T10:00:00Z ;;
+      'chatgpt-codex-connector[bot]') cutoff=2026-09-27T09:59:59.5Z ;;
+      custom-reviewer) cutoff=2026-09-27T04:30:00-05:30 ;;
+    esac
     output="$(TRACE="$TEST_TMPDIR/trace" EXPECTED_BOT="${bot_login%\[bot\]}" \
       PATH="$TEST_TMPDIR/bin:$PATH" \
       "$skill_root/scripts/pr-review-state.sh" --pr 17 --bot "$bot_login" \
-      --since 2026-09-27T10:00:00Z --reaction-target comment --comment-id 99)"
+      --since "$cutoff" --reaction-target comment --comment-id 99)"
     assert_eq $'pr\t17
 head\tabc123
 draft\tfalse
@@ -48,6 +62,7 @@ comment-id\t99
 reaction\teyes
 review\tCOMMENTED\tabc123\t2026-09-27T10:01:00Z\thttps://example.test/review/1
 review\tAPPROVED\tabc123\t2026-09-27T10:02:00Z\thttps://example.test/review/2
+comment\t71\t2026-09-27T10:00:00Z\thttps://example.test/comment/71
 comment\t72\t2026-09-27T10:02:00Z\thttps://example.test/comment/72' \
       "$output"
   done
@@ -122,8 +137,9 @@ JSON
 ]
 JSON
     ;;
-  *'issues/17/comments?since='*+*) printf 'unescaped offset in comments URL\n' >&2; exit 1 ;;
-  *'issues/17/comments?since='*) ;;
+  *'issues/17/comments?since='*)
+    [[ "$3" != *+* ]] || { printf 'unescaped offset in comments URL\n' >&2; exit 1; }
+    ;;
   *) printf 'unexpected gh invocation: %s\n' "$*" >&2; exit 1 ;;
 esac
 EOF

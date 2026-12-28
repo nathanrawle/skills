@@ -87,8 +87,13 @@ if [[ -n "$reviews" ]]; then
   done <<<"$reviews"
 fi
 
+# The endpoint filters by update time, so check creation time separately.
 comments="$(gh api --paginate "repos/{owner}/{repo}/issues/$pr/comments?since=${since//+/%2B}&per_page=100" \
-  --jq ".[] | select(.user.login == \"$bot\" or .user.login == \"$bot[bot]\") | [.id, .created_at, .html_url] | @tsv")"
+  --jq "$timestamp_filter
+    (\"$since\" | rfc3339_key) as \$cutoff
+    | .[] | select((.user.login == \"$bot\" or .user.login == \"$bot[bot]\")
+      and (.created_at | rfc3339_key) >= \$cutoff)
+    | [.id, .created_at, .html_url] | @tsv")"
 if [[ -n "$comments" ]]; then
   while IFS=$'\t' read -r comment created_at comment_url; do
     printf 'comment\t%s\t%s\t%s\n' "$comment" "$created_at" "$comment_url"
