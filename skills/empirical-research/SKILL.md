@@ -1,78 +1,76 @@
 ---
 name: empirical-research
-description: Test a proposed change or disputed engineering assumption against evidence from this project. Use when a decision depends on what actually happens, such as whether an option is faster, works better or is needed at all.
+description: Resolve a disputed engineering claim, compare options or verify a fix and its regression check. Use in implementation or PR review when the decision depends on observed behaviour, performance or the strength of the evidence.
 ---
 
 # Empirical research
 
-Name the decision this research could change. Keep the observation apart from the
-explanation and the fix. "The picker closes without switching branches" is an
-observation. "The upgrade broke it" is one explanation.
+Name the decision this evidence could change. Separate the observation from
+the explanation and proposed fix. A picker closed without switching branches.
+An upgrade is one possible cause.
 
-## Set up a fair test
+## Choose a decisive check
 
-Find the project goal and design principle the idea affects. Use `project-goals`
-or `design-principles` if they need working out. Reuse any existing benchmark,
-fixture or procedure that covers this path, so the results compare.
+Identify the outcome and the trade-off. Use `project-goals` if success is
+unclear or `design-principles` if the decision turns on competing priorities.
+Trace the actual entry point, version, configuration and input. Check upstream
+claims against the matching version. Reuse existing fixtures or tools that
+exercise the relevant path.
 
-Check the real entry point, version, configuration and data. Find out why
-any odd-looking behaviour is there. Check
-upstream claims against the matching version. Move to testing once a test would
-settle more than further reading.
+Before a comparison, name the baseline, strongest alternative, observation
+that would distinguish them, smallest worthwhile improvement and behaviour
+that must survive. Challenge an experiment that cannot settle the question.
 
-Set out the comparison before the trial.
+Start with the cheapest probe that could change your mind. Use disposable
+state where needed. Keep the conditions that could explain the report.
 
-- the current behaviour, as a baseline
-- the strongest alternative, including doing nothing
-- the result that would separate them
-- the smallest improvement worth its cost
-- what must stay true for an improvement to count
+- **Need.** Demonstrate what the existing tool can do before prototyping a
+  new capability. Isolate the uncertain step.
+- **Behaviour.** Replay the user's sequence through the same interface.
+  Inspect the resulting window, file or page. If a shortcut fails while the
+  command works, follow the two paths until they diverge.
+- **Speed.** Time the wait the person experiences. Hold unrelated conditions
+  constant, split cold and warm runs, and set a run count or stopping rule
+  before measuring. Check the quality of a complete job. Report inconclusive
+  results when noise obscures the difference.
+- **Heuristics.** Keep per-case gains and losses. Include negative cases and
+  reserve fresh inputs for confirmation. A detector can find all 26 known
+  posters by calling every photo a poster. Inspect the final crops too.
+- **Usability.** Try the alternatives on the same task with realistic,
+  awkward content. Separate observed friction from personal taste.
 
-The smallest worthwhile improvement depends on the case. One percentage point
-rarely justifies more tuning of an image-cropping rule. It could matter a lot for
-data loss. If the proposed experiment cannot answer the question, say so and
-suggest one that can.
+## Match the claim to the evidence
 
-## Run it
+Use the same standard when reporting your work and reviewing someone else's.
+Rerun the decisive check where possible. Distinguish what you witnessed from
+what someone else reported, and confirm which build and cases actually ran.
 
-Start with the cheapest probe that could change the decision. Use a disposable
-copy when real state is at risk, and keep the conditions that could explain the
-report.
+| Evidence | What it supports |
+| --- | --- |
+| Source inspection | An explanation of the code path. Runtime behaviour remains a prediction. |
+| Successful build | This configuration built. Check the resulting artefact for claims about what ships. |
+| Passing unit or integration test | The assertions held for the inputs and components exercised. Name consequential substitutes or mocks. |
+| Runtime observation | The specific result in that environment. A readiness log alone establishes that the message appeared. |
+| Matched measurements | The observed difference for those workloads and conditions. Broader claims need representative cases. |
 
-- **Is it needed?** Try a representative task with what exists today. If a
-  built-in option does the job, demonstrate it. Otherwise prototype only the
-  uncertain step.
-- **Does it work?** Repeat the user's own sequence through the same interface and
-  check the resulting window, file or page. A successful exit can hide a no-op.
-- **Is it faster?** Time the wait the person notices, then split it into stages.
-  Hold unrelated conditions constant and separate first use from warm runs.
-  Set a run count or stopping rule in advance. Report an inconclusive result
-  if noise obscures the difference. Check the output on a full, realistic job.
-- **Is the rule better?** Keep per-case results. Change one parameter at a time
-  over a useful range, then test the likely interactions. Include cases where the
-  rule should do nothing, and hold back fresh cases before claiming it
-  generalises.
-- **Is it nicer to use?** Put the alternatives side by side in the real context,
-  with awkward content. Report what you observed and leave taste to the user.
+**Test the check itself.** For a regression claim, run the same check against
+the known failure and the fix. Inspect why it failed. A setup error proves
+nothing about the bug. Include a valid neighbouring case to catch a check
+that rejects everything. If both versions pass, report the protection gap
+separately from whether the fix works.
 
-For example, tuning a detector on 26 known posters rewards a rule that calls
-every image a poster. Add ordinary photos, then look at the final crops, because
-a correct detection can still produce a worse picture.
+## Decide and preserve the evidence
 
-## Decide
+Lead with the recommendation, the decisive observation and the strongest
+contrary result. Give the command or interaction, relevant conditions and
+output needed to reproduce it. Separate demonstrated causes from inferences.
+If a check is blocked, limit the claim and name the smallest missing test.
 
-Lead with the recommendation and how it serves the goal. Give the before and
-after, the strongest contrary result and enough detail to repeat the deciding
-check. State speed-ups against one named baseline. Say which causes you
-demonstrated and which you inferred, and where the test differed from real use.
+Stop when more trials are unlikely to change the decision. For an authorised
+fix, keep a useful reproducer at the earliest reliable boundary. Reuse it
+locally and in CI where practical. Remove disposable probes. In research or
+review alone, leave the system unchanged.
 
-Stop when another trial is unlikely to change the decision, or when the remaining
-gain falls below the threshold you set. If the deciding check is unavailable, say
-what is unresolved and the smallest test that would settle it.
-
-If the result contradicts a principle or goal, propose an amendment and cite the
-evidence. One surprising result may only need an exception.
-
-A research request ends with the findings and leaves the working system as it was.
-When a change is authorised, turn the useful failing case into a focused
-regression test and remove the probes.
+If the evidence challenges a goal or principle, propose an amendment or a
+narrow exception. If a check now enforces the lesson, point to it instead
+of adding a reminder.

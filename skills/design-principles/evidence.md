@@ -1,8 +1,24 @@
 # Evidence for the principles
 
-This summarises the user's engineering requests and corrections from April to
-November 2026. Most concern a local gig guide, personal shell and terminal
-tooling, and a voice-cloning app. Everything here is paraphrased.
+## Shift left
+
+The user explicitly adopted this approach in December 2026 after discussing
+[Lauren Tan's reply](https://x.com/poteto/status/2137671948754923576) to
+[Muratcan Koylan](https://x.com/muratcan/status/2137663635300499768).
+The order of interventions draws on [Tan's talk](https://www.youtube.com/watch?v=O_zcc6Xl12g&t=123s)
+and [pstack's correction workflow](https://github.com/cursor/plugins/blob/main/pstack/skills/correct/SKILL.md).
+It applies across the principles below. A cheap, recoverable one-off may
+need only a local fix.
+
+In November, the user restricted experimental speech models to development.
+The implementation filtered the production catalogue and tested the built
+worker. That illustrates the approach. The implementation details were
+engineering choices.
+
+## Earlier decisions
+
+These paraphrased requests and corrections from April to November 2026 mostly
+concern a local gig guide, personal shell and terminal tooling, and a voice app.
 
 | Principle | Status | Basis | Counterexample or gap |
 | --- | --- | --- | --- |
@@ -23,8 +39,13 @@ work is missing. Treat absence from this table as unknown.
 
 ## Testing a revision
 
-Pick several past decisions that did not shape these principles. Give a fresh
-agent the situation as it stood, once with the skill and once without, and hide
-the outcome. Compare both answers with what the user chose. Look for cases where
-the skill changed the answer, including for the worse. A principle that never
-changes an answer can go.
+Pick past decisions that did not shape the draft. Include cases where a
+permanent rule would have been overkill. Decide in advance what counts as
+a sound answer and what would distinguish the user's preference.
+
+Give fresh agents the same situation with and without the skill. Hold the
+model and tools constant and hide the outcome. Try both implementation and
+review. Compare decisions, evidence and avoidable interventions. Score
+correctness separately from agreement with the user. Identical good answers
+give little evidence of added value. Check whether the skill was actually
+selected before drawing conclusions about its wording.
