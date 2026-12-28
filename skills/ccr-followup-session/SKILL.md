@@ -53,16 +53,17 @@ scripts/pr-review-state.sh --pr "$PR" --bot "$BOT_LOGIN" --since "$REQUESTED_AT"
 
 It returns only the current head, reactions on the exact target, and current-head bot
 reviews or newer bot conversation comments. It deliberately omits bodies and review threads.
+Reaction rows use GitHub's REST values: `eyes` for 👀 and `+1` for 👍.
 
 ## Monitoring and feedback
 
-- Poll once per minute while the target has a bot `EYES` reaction, for at most 30 minutes.
+- Poll once per minute while the target has a bot `eyes` reaction, for at most 30 minutes.
   Do not mutate the PR in this state.
-- A bot review for the saved head, a newer bot conversation comment, or `THUMBS_UP` on the
+- A bot review for the saved head, a newer bot conversation comment, or `+1` on the
   target moves the loop from waiting to evaluating feedback. Detecting new comments does
   not end the task: evaluate the findings and fix worthwhile issues before deciding to finish.
 - With no acknowledgement and no bot artifact, wait two minutes before reporting a stalled
-  review. If `EYES` disappears without review output, allow the same two-minute propagation
+  review. If `eyes` disappears without review output, allow the same two-minute propagation
   window, then report stalled and stop.
 - Only after review output, and once per saved head, fetch unresolved bot-authored review
   threads with this bounded GraphQL query. Use the returned bodies to evaluate feedback;
@@ -103,7 +104,7 @@ as `REQUESTED_AT` so earlier reactions and artifacts cannot complete the new rev
 Follow the same waiting, evaluation, and fix cycle for feedback on the new head.
 
 Finish after evaluating the review when no worthwhile fixes remain and no fix was pushed
-that needs a subsequent review, even without `THUMBS_UP`. Never retrigger automatically
+that needs a subsequent review, even without `+1`. Never retrigger automatically
 and never toggle draft status. A new `@codex review` comment is the only retrigger, and only
 with explicit user authorization. Preserve unrelated work and stop for branch divergence
 or a material product decision. Stop immediately when the user asks to stop.
