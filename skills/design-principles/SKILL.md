@@ -1,6 +1,6 @@
 ---
 name: design-principles
-description: Resolve engineering trade-offs during design, implementation or PR review. Use to choose between viable designs, prevent recurring mistakes or distil project principles from past decisions.
+description: Resolve engineering trade-offs, prevent recurring mistakes or distil project principles from past decisions. In PR review, assess the change against the brief and goals before reading the author's rationale.
 ---
 
 # Design principles
@@ -8,8 +8,9 @@ description: Resolve engineering trade-offs during design, implementation or PR 
 Name the choice and who bears its cost. Start with the request and the
 project's commitments. Use the few preferences below that change the answer.
 
-**Stated** preferences are explicit. **Repeated** choices are useful defaults
-for reversible decisions. Treat **inferred** principles as your own reasoning.
+When a **stated** preference settles a reversible choice, cite it and proceed.
+Use **repeated** choices as defaults for reversible decisions. Treat
+**inferred** principles as your own reasoning.
 Consult [the evidence and exceptions](evidence.md) when that distinction
 matters or when revising a principle.
 
@@ -27,8 +28,9 @@ the whole class at reasonable cost.
    Demonstrate that the check rejects the original mistake for the right
    reason and still accepts a legitimate case.
 3. **Keep judgement in prose.** Explain the trade-off and when to make an
-   exception. Retire reminders made redundant by enforcement. A one-off
-   preference rarely warrants a permanent rule.
+   exception. If an agent has already ignored a clear instruction, look for
+   a design change or automatic check before rewriting it. Retire reminders
+   made redundant by enforcement.
 
 For example, if experimental models keep leaking into production, select
 eligible models when building the catalogue. Check the shipped worker also
@@ -46,23 +48,24 @@ unless changes were requested.
   dependency can save us from maintaining a difficult subsystem. Explain
   where lighter options fall short and get agreement before adding a runtime
   dependency, service or framework.
-- **Keep the effort in proportion (Stated).** Judge a finding's validity and
-  whether it merits a fix separately. Weigh likelihood, harm and recovery.
-  If fixes keep exposing special cases, offer the simpler option and name
-  what it gives up.
+- **Keep the effort in proportion (Stated).** Choose the simplest design that
+  meets the requirement well. Weigh likelihood, harm and recovery. An unseen
+  failure that's easy to recover from can usually wait. If fixes keep exposing
+  special cases, offer the simpler option and name what it gives up.
 - **Get the person to their next action (Repeated).** Preserve familiar
   shortcuts and focus. Opening a branch can reuse its existing window.
   Keep repair and hard-to-undo choices explicit.
 - **Record what is known, show what helps (Repeated).** Leave an unknown end
   time empty. A later omission alone cannot disprove an earlier value. Show
   uncertainty where it changes someone's decision.
-- **Protect what cannot be recreated (Repeated).** Identify valuable state
-  before choosing recovery measures. A checkout conversion must preserve
-  unfinished edits. Verify a rebuild before relying on it for disposable data.
-- **Retire superseded designs (Repeated).** Verify the replacement and move
-  callers before removing obsolete paths. Check live clients and saved
-  settings for dependencies. Get explicit authorisation before discarding
-  existing work.
+- **Protect what cannot be recreated (Repeated).** Separate originals,
+  manual decisions and unfinished edits from derived state. Verify that
+  valuable work survives the change.
+- **Retire superseded designs (Repeated).** Before designing a migration,
+  establish who still needs the old data. If the user confirms it's disposable,
+  prefer a clean rebuild and verify the result. Check live clients and saved
+  settings, then move callers before removing obsolete paths. Get explicit
+  authorisation before discarding existing work.
 - **Give each rule one owner (Inferred).** Share decisions that must agree.
   Similar workflows with different rollback obligations can stay separate.
   Prefer code when configuration starts to need loops and branching.
@@ -70,6 +73,11 @@ unless changes were requested.
   working. Show measured progress, what survived failure and how to retry.
 
 ## Make or review the decision
+
+In review, form an initial judgement from the request, project goals and
+change before reading the author's rationale. Then check it against their
+reasoning and evidence. Decide separately whether each finding is valid
+and whether it merits a fix.
 
 Compare plausible alternatives, including doing nothing. Resolve conflicts
 by considering who is affected, reversibility and project maturity. Check

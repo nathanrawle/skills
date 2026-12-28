@@ -31,8 +31,13 @@ For each important outcome, answer three questions.
   Flag gaps where success depends on someone remembering a manual step.
   Keep a check of the final result where the parts can pass in isolation.
 - **What still needs judgement?** Ask how a better number could hide a worse
-  experience. Pair it with a check for that loss. Identify the cases a person
-  must still assess and the evidence they need.
+  experience. Pair it with a check for that loss. Say who decides the
+  remaining cases and what evidence they need.
+
+When implementing or reviewing a change that weakens or removes a check,
+identify the failure that could now slip through. Show where equivalent
+protection remains, replace the lost coverage or get the user's agreement
+to accept the gap.
 
 ## Example — a local gig guide
 
@@ -40,17 +45,17 @@ A reader planning tonight can find a show, see when and where it is, and
 verify it at the source. Citywide coverage is outside this release. These
 checks are proposals.
 
-Compare a week's public listings with an independent list of distinct shows
+Each week, compare public listings with an independent list of distinct shows
 from the configured sources. Measure the share published with the correct time
 and venue. Account for missing sources and unresolved conflicts before claiming
 coverage. Using the importer's own output as the denominator hides missed shows.
 
-| Part | Repeatable check | Remaining question |
+| Part | When and what to check | Who decides |
 | --- | --- | --- |
-| Import | Trace every published time and venue to its source. | Which source settles a conflict? |
-| Matching | Replay two listings for one show and a second performance by the same artist. Verify the grouping and both public listings. | Which near matches need an editor? |
-| Review | Re-import unchanged evidence. Settled questions stay settled. Track the share of shows needing review alongside wrong merges. | When does new evidence warrant reopening a decision? |
-| Browsing | Follow each official link from a published card. | Can a reader confirm the show easily on a phone? |
+| Import | On each import, trace times and venues to source records. | An editor resolves conflicting sources. |
+| Matching | When matching changes, replay two listings for one show and a second performance by the same artist. Verify the grouping and both public listings. | An editor decides ambiguous matches. |
+| Review | On re-import, unchanged evidence leaves settled decisions intact. Track the weekly review rate alongside wrong merges. | The guide's owner decides how much manual review is acceptable. |
+| Browsing | Before release, follow a show's official link from its card on a phone. | A reader judges how easily they can confirm the show. |
 
 ## Give the decision
 
