@@ -1,0 +1,18 @@
+--- a/benchmarks/instructions/engines.bash
++++ b/benchmarks/instructions/engines.bash
+@@ -3,2 +3,10 @@
+ # Keep checkout configuration and the operator's session out of the trial.
++native_config() {
++  local s items=""
++  for s in review-agent create-statusline match-settings-to-the-task skill-creator skill-installer openai-docs imagegen; do
++    items+="${items:+,}{path=\"$CODEX_HOME/skills/.system/$s/SKILL.md\",enabled=false}"
++  done
++  printf 'skills.config=[%s]' "$items"
++}
++
+ run_codex() {
+@@ -16,3 +24,3 @@
+     GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null \
+-    codex --no-daemon exec -c 'approval_policy="never"' --ephemeral --ignore-user-config \
++    codex --no-daemon exec -c "$(native_config)" -c 'approval_policy="never"' --ephemeral --ignore-user-config \
+     --no-read-memories --no-subagents --web-search disabled --disable apps --disable plugins \

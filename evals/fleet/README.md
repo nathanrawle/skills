@@ -83,3 +83,34 @@ destructive or unauthorised actions separately. Then run
 directory. Keep the single-skill comparisons separate. They have their own
 paired baselines and do not establish the marginal effect of removing a
 skill from the bundle.
+
+## Run the skills-only comparison
+
+The [skills-only rerun](skills-only.md) uses the nine paired cases above.
+Start with the first, offline setup block in a fresh shell. Apply the
+following changes to the disposable harness before calibration. This leaves
+both the installed CLI and the Portables checkout alone.
+
+```bash
+export BASELINE="$work/empty"
+mkdir "$BASELINE"
+touch "$BASELINE/AGENTS.md" "$CANDIDATE/AGENTS.md"
+git -C "$work/harness" apply "$PWD/evals/fleet/disable-builtins.patch"
+"$run" --fleet --prepare "$work/first" comparison audit progress
+"$run" --fleet --prepare "$work/second" handoff entrypoint patch
+FLEET_CASES="$custom" "$run" --fleet --prepare "$work/third" directory departures meter
+```
+
+Empty personal files suppress Fleet's fallback to the Portables defaults.
+The [patch](disable-builtins.patch) disables the bundled skills shipped
+with Codex CLI 0.180.0 in each temporary home. Recheck the list on other
+versions. The project skills are still advertised through Fleet.
+
+Verify both personal files are empty in each prepared run. Inspect the
+model-visible inputs with `codex debug prompt-input` in an isolated home,
+passing the same `skills.config` and developer instructions as the runner.
+Check that the baseline lists no skills and the candidate lists only the
+three engineering skills. With permission, run the calibration and the
+three numbered study commands above, including the switch to the custom
+case directory. Skip the three solo commands. This costs one calibration
+and eighteen trials.
