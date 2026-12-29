@@ -34,10 +34,11 @@ For each important outcome, answer three questions.
   experience. Pair it with a check for that loss. Say who decides the
   remaining cases and what evidence they need.
 
-When implementing or reviewing a change that weakens or removes a check,
-identify the failure that could now slip through. Show where equivalent
-protection remains, replace the lost coverage or get the user's agreement
-to accept the gap.
+When a check is weakened or removed, ask which commitments it protected.
+Let it go if it covered only deliberately retired behaviour or if equivalent
+protection remains. In review, report any remaining risk and recommend a
+remedy without editing the code. When implementing, restore coverage or
+get the user's agreement before accepting a material gap.
 
 ## Example — a local gig guide
 
@@ -45,10 +46,13 @@ A reader planning tonight can find a show, see when and where it is, and
 verify it at the source. Citywide coverage is outside this release. These
 checks are proposals.
 
-Each week, compare public listings with an independent list of distinct shows
-from the configured sources. Measure the share published with the correct time
-and venue. Account for missing sources and unresolved conflicts before claiming
-coverage. Using the importer's own output as the denominator hides missed shows.
+Each week, independently list eligible performances from the configured
+sources. Exclude cancellations and count separate showings of the same act.
+Match performances to public listings one to one, requiring the right time
+and venue. Report both the share of eligible performances matched and the share
+of public listings matched. Duplicates and ineligible listings lower the
+second figure even at full coverage. Flag missing sources and unresolved
+conflicts before claiming coverage.
 
 | Part | When and what to check | Who decides |
 | --- | --- | --- |

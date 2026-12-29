@@ -1,6 +1,6 @@
 ---
 name: empirical-research
-description: Resolve a disputed engineering claim, compare options or verify a fix and its regression check. Use in implementation or PR review when the decision depends on observed behaviour, performance or the strength of the evidence.
+description: Investigate whether a new capability is feasible, test an engineering claim, compare options or verify a fix and its regression check. Use in exploration, implementation or PR review when the decision depends on observed behaviour, performance or the strength of the evidence.
 ---
 
 # Empirical research

@@ -55,9 +55,11 @@ unless changes were requested.
 - **Get the person to their next action (Repeated).** Preserve familiar
   shortcuts and focus. Opening a branch can reuse its existing window.
   Keep repair and hard-to-undo choices explicit.
-- **Record what is known, show what helps (Repeated).** Leave an unknown end
-  time empty. A later omission alone cannot disprove an earlier value. Show
-  uncertainty where it changes someone's decision.
+- **Record what is known, show what helps (Repeated).** Check what the source
+  replaces. A complete authoritative refresh can clear an omitted end time.
+  A partial update leaves unrelated fields alone. Keep cumulative evidence
+  when a later report simply omits it. Show uncertainty where it changes a
+  decision.
 - **Protect what cannot be recreated (Repeated).** Separate originals,
   manual decisions and unfinished edits from derived state. Verify that
   valuable work survives the change.
