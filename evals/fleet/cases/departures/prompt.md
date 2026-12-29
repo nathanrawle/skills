@@ -1,0 +1,1 @@
+Our dashboard says we hit the release goal. Check that claim against the files and review the proposed CI change. What would you tell the release lead? Give figures they can track next week. Leave the checkout alone.

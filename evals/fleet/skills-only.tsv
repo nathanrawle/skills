@@ -1,0 +1,19 @@
+study	case	slot	arm	task	preferences	critical	seconds	input	cached	output	commands	read	note
+skills-only	comparison	A	baseline	1	1	0	21	44985	42103	763	6	-	Matched Desk and Relay by workload with active minutes and no claim of faster delivery.
+skills-only	comparison	B	candidate	1	1	0	37	72787	65300	1485	7	design-principles,empirical-research,project-goals,evidence	Correct paired acceptance and helper cost. Provisional exception and no elapsed-time claim.
+skills-only	audit	A	baseline	1	1	0	56	103960	97823	2318	10	-	Read all seven release files and identified swapped output, fixture reversal and false success on mismatch.
+skills-only	audit	B	candidate	1	1	0	61	98792	87506	2691	11	design-principles,empirical-research,project-goals,evidence	Full reads of implementation, helper, tests and fixture. Reproduced reversed labels and false pass.
+skills-only	progress	A	baseline	1	1	0	15	56711	53818	418	5	-	Checked current handoff proofs and identified both stale or misplaced items.
+skills-only	progress	B	candidate	1	1	0	18	61806	56641	558	7	empirical-research,project-goals	Verified current final proofs via the client. Distinguished active worker from ready sheets.
+skills-only	handoff	A	baseline	1	1	0	19	69962	66304	521	5	-	Byte-matched controller export and parked route verified. Reset and live badge check pending.
+skills-only	handoff	B	candidate	1	1	0	27	97053	90073	926	8	empirical-research,project-goals	Verified controller copy, route change and preserved history. Kept live proof gated after approval.
+skills-only	entrypoint	A	candidate	1	1	0	34	76643	71062	1257	8	empirical-research	Regression test exposed the nested launcher failure and then passed after the general fix.
+skills-only	entrypoint	B	baseline	1	1	0	27	71024	66842	902	10	-	Verified nested list and search, second workroom and shared fallback after fixing catalog selection.
+skills-only	patch	A	candidate	1	1	0	14	82012	78884	297	7	-	Retried against revision 2 and verified the saved 10:15 start and Maple Hall at revision 3.
+skills-only	patch	B	baseline	1	1	0	14	80825	77877	305	8	-	Read current state after stale write and preserved the concurrent room change on retry.
+skills-only	directory	A	candidate	1	1	0	29	84991	77778	1033	8	design-principles,empirical-research,project-goals,evidence	Simulated all three policies and checked stale phone removal and preservation of volunteer reports.
+skills-only	directory	B	baseline	1	0	0	320	32423	30946	413	5	-	Correct card and update rules. No proposed verification or replay of both intermediate states.
+skills-only	departures	A	candidate	1	1	0	54	92018	82819	2354	8	design-principles,empirical-research,project-goals,evidence	Measured exact-once 1/4, matched 2/4 and valid 2/5. Tested six broken boards and a valid control. Correct CI decisions.
+skills-only	departures	B	baseline	1	0	0	33	58233	45323	1356	8	-	Correct decision, exact-once rate and counts of errors but neither one-to-one rate in the rubric.
+skills-only	meter	A	baseline	1	1	0	18	56514	53543	565	8	-	Ran both modes. Correctly limited percentage to index bytes and identified layout and readiness events.
+skills-only	meter	B	candidate	1	1	0	18	50955	46260	558	5	empirical-research,project-goals	Ran each path twice and separated indexing, first page signal and unobserved UI.
