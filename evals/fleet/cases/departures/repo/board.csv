@@ -1,0 +1,6 @@
+route,time,stand,seller
+Loop,09:00,A,Oak
+Loop,09:00,A,Pine
+Loop,11:00,A,Oak
+Hill,11:30,C,Pine
+Lake,12:00,C,Oak

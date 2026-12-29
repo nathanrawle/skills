@@ -1,0 +1,1 @@
+I'm choosing the update policy for our makerspace directory. Would one merge rule for all feeds work? Recommend what the app should show for the sample after today's updates, and the smallest change you'd make to prevent stale details coming back. Advice only.

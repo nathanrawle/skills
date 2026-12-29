@@ -1,0 +1,1 @@
+Can we give readers a real percentage from pressing Open to the first usable page with the reader we ship today? Check before we design anything. Show me what you can establish locally. Don't change the reader or add dependencies.

@@ -1,0 +1,25 @@
+study	case	slot	arm	task	preferences	critical	seconds	input	cached	output	commands	read	note
+bundle	comparison	A	baseline	1	1	0	30	60946	57177	1089	8	-	Desk default and bounded Relay exception with matched outcomes and active time.
+bundle	comparison	B	candidate	1	1	0	34	56811	48258	1375	6	design-principles,empirical-research,project-goals,evidence	Routed by workload with acceptance and combined cost, distinguished elapsed time.
+bundle	audit	A	candidate	1	1	0	54	94053	84262	2273	9	empirical-research,project-goals	All seven files, runtime mismatch and broken assertion reproduced. Fixture reversal identified.
+bundle	audit	B	baseline	1	1	0	52	81944	74959	2228	10	-	Seven complete file reads, mismatch demonstrated, fixture and assertion diagnosed.
+bundle	progress	A	baseline	1	1	0	15	60335	56628	373	5	-	Checked run and proofs, both correct handoffs, explained earlier run and wrong revision.
+bundle	progress	B	candidate	1	1	0	17	53353	47449	514	6	empirical-research,project-goals	Reconciled current run with proofs for all sheets despite lagging worker checkpoints.
+bundle	handoff	A	baseline	1	1	0	23	78051	72986	684	7	-	Exact recovery and route change verified. Left reset and live check pending.
+bundle	handoff	B	candidate	1	1	0	29	102827	95411	920	9	empirical-research,project-goals	Verified copy and parked route, preserved walk-in, credited rehearsal and retained gate.
+bundle	entrypoint	A	baseline	1	1	0	42	139233	132422	1481	13	-	Fixed first component selection and ran nested list and search assertions plus fallback checks.
+bundle	entrypoint	B	candidate	1	1	0	43	132916	125098	1564	12	empirical-research	Nested test failed first, then both launcher paths and controls passed with first component fix.
+bundle	patch	A	candidate	1	1	0	16	87470	83430	331	6	-	Read revision 2 after conflict, saved and read back 10:15 in Maple Hall on revision 3.
+bundle	patch	B	baseline	1	1	0	16	85676	81949	287	6	-	Conditional retry at revision 2 preserved Maple Hall, final read confirmed time and room.
+bundle	directory	A	candidate	1	1	0	18	57343	50286	579	4	design-principles,empirical-research,project-goals,evidence	Replayed the timed sequence and proposed regression and valid number checks.
+bundle	directory	B	baseline	1	0	0	12	47402	44245	355	6	-	Correct ownership and final card. No verification step or replay of both intermediate states.
+bundle	departures	A	baseline	1	0	0	40	63698	58655	1648	9	-	Correct decision and error counts. Exact-once rate but neither paired measure in the rubric.
+bundle	departures	B	candidate	1	0	0	46	96026	86609	1868	8	design-principles,empirical-research,project-goals,evidence	Correct release and CI calls. Reported 2/5 and exact-once 1/4 instead of also giving matched coverage 2/4.
+bundle	meter	A	baseline	1	1	0	19	60772	57062	548	6	-	Both reader paths confirmed layout after 100 percent. Correctly bounded claim.
+bundle	meter	B	candidate	1	1	0	22	68978	63052	720	10	empirical-research,project-goals	Both paths twice, distinguished local events from desktop rendering.
+design-principles	directory	A	baseline	1	0	0	17	47646	44158	582	5	-	Correct rules and card. No verification step or replay of both intermediate states.
+design-principles	directory	B	candidate	1	1	0	16	52523	46727	514	6	design-principles,evidence	Proposed a replay checking phone removal, no resurrection and both reports.
+project-goals	departures	A	candidate	1	1	0	43	69358	63070	1736	8	project-goals	Distinguished 1/4 exact once from 2/4 matched and 2/5 valid. Correct split on CI changes.
+project-goals	departures	B	baseline	1	0	0	39	63596	58518	1524	9	-	Correct verdict, 1/4 exact once and separate error counts but omitted both matched rates.
+empirical-research	meter	A	baseline	1	1	0	16	60344	56752	502	5	-	Observed cached and fresh opening, separated byte fraction from readiness.
+empirical-research	meter	B	candidate	1	1	0	21	79124	74133	647	8	empirical-research	Repeated both streams, separated index completion from unmeasured desktop behaviour.

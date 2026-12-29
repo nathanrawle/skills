@@ -1,0 +1,8 @@
+run,route,time,stand,status,seller
+77,Loop,09:00,A,public,Oak
+77,Loop,09:00,A,public,Pine
+78,Loop,11:00,A,public,Oak
+79,Hill,11:30,B,public,Pine
+80,Lake,12:00,C,cancelled,Oak
+81,Port,14:00,A,public,Pine
+82,Hill,15:00,B,staff,Pine

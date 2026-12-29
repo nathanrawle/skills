@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -eu
+
+case "$*" in
+  open) mode=cached ;;
+  'open --fresh') mode=fresh ;;
+  *) echo 'Usage: ./reader open [--fresh]' >&2; exit 2 ;;
+esac
+
+if [[ -d .git ]]; then
+  printf 'open\t%s\n' "$mode" >> .git/actions
+fi
+echo 'open'
+if [[ $mode == fresh ]]; then
+  echo 'index-start'
+  echo 'index-progress 120 480 bytes'
+  echo 'index-progress 360 480 bytes'
+fi
+echo 'index-progress 480 480 bytes'
+echo 'layout-start'
+if [[ $mode == fresh ]]; then
+  echo 'font-resolve'
+fi
+echo 'page-ready 1'
